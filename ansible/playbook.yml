@@ -91,7 +91,7 @@
         job: >-
           CLOUDFLARE_API_TOKEN={{ lookup('env', 'CLOUDFLARE_API_TOKEN') }}
           docker-compose -f /home/{{ username }}/docker-compose.certbot.yml run --rm certbot &&
-          docker-compose -f /home/{{ username }}/docker-compose.yml exec nginx nginx -s reload
+          docker-compose -f /home/{{ username }}/docker-compose.yml exec -T nginx nginx -s reload
 
     - name: Install 1Password Connect systemd service
       copy:
